@@ -9,8 +9,6 @@ export default function Layout() {
       "https://www.omdbapi.com/?s=Joseph&apikey=ad46143b",
     );
     setMovies(data.Search);
-    console.log("movies:", movies);
-    console.log(data.Search);
   }
   useEffect(() => {
     fetchMovies();
@@ -18,9 +16,9 @@ export default function Layout() {
 
   return (
     <>
-      <Nav />
+      <Nav setMovies={setMovies} />
       <main>
-        <Outlet />
+        <Outlet context={{ movies }} />
       </main>
       <footer>
         <p>Created by Simplified.org. Powered by OMDBapi.</p>

@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
+import MovieCard from "./MovieCard.jsx";
 
 export default function Home() {
-  
+  const { movies } = useOutletContext();
+  useEffect(() => {
+    console.log("outletCtx:", movies);
+  }, []);
+
+  console.log("movies from Home context!:", movies);
   function sortMovies(event) {
     if (!moviesDefaultSort) return;
     event.preventDefault();
@@ -37,7 +44,11 @@ export default function Home() {
         </div>
       </div>
 
-      <div class="movies-grid" id="moviesGrid"></div>
+      <div class="movies-grid" id="moviesGrid">
+        {movies.map((movie) => (
+          <MovieCard key={movie.imdbID} movie={movie} />
+        ))}
+      </div>
     </>
   );
 }
