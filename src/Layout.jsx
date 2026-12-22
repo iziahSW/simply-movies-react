@@ -9,10 +9,11 @@ export default function Layout() {
       "https://www.omdbapi.com/?s=Joseph&apikey=ad46143b",
     );
     setMovies(data.Search);
+    console.log("movies:", movies);
+    console.log(data.Search);
   }
   useEffect(() => {
     fetchMovies();
-    console.log(movies);
   }, []);
 
   return (
