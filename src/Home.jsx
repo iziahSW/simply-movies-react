@@ -57,11 +57,13 @@ export default function Home() {
           ? movies.map((movie) => (
               <MovieCard key={movie.imdbID} movie={movie} />
             ))
-          : new Array(8)
-              .fill(0)
-              .map((skeleton, index) => (
-                <div key={index}>Skeleton {skeleton} </div>
-              ))}
+          : new Array(5).fill(0).map((skeleton, index) => (
+              <div className="movie-card--skeleton" key={index}>
+                <div className="movie-card__img--skeleton"></div>
+                <div className="movie-card__title--skeleton"></div>
+                <div className="movie-card__year--skeleton"></div>
+              </div>
+            ))}
       </div>
     </>
   );
