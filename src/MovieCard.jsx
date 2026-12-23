@@ -6,7 +6,7 @@ export default function MovieCard({ movie }) {
     setIsBadImg(true);
   }
   function movieHTML(movie) {
-    if (!isBadImg || movie.Poster !== "N/A") {
+    if (!isBadImg && movie.Poster !== "N/A") {
       return (
         <div className="movie-card">
           <img
@@ -22,7 +22,7 @@ export default function MovieCard({ movie }) {
     } else
       return (
         <div className="movie-card">
-          {noPosterHTML}
+          {noPosterHTML()}
           <h2 className="movie-card__title">{movie.Title}</h2>
           <p className="movie-card__year">{movie.Year}</p>
         </div>
