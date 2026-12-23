@@ -3,38 +3,39 @@ import { useOutletContext } from "react-router";
 import MovieCard from "./MovieCard.jsx";
 
 export default function Home() {
-  const { movies } = useOutletContext();
-  useEffect(() => {
-    console.log("outletCtx:", movies);
-  }, []);
+  const { movies, setMovies } = useOutletContext();
+  useEffect(() => {}, [movies]);
 
-  console.log("movies from Home context!:", movies);
   function sortMovies(event) {
-    if (!moviesDefaultSort) return;
     event.preventDefault();
     const sortType = event.target.value;
-    let moviesCopy = [...moviesDefaultSort];
+    let moviesCopy = [...movies];
     if (sortType === "default") {
-      moviesCopy = moviesDefaultSort;
+      console.log("default", defaultSortedMovies);
+      moviesCopy = defaultSortedMovies;
     } else if (sortType === "a-z") {
+      console.log("a-z");
       moviesCopy.sort((a, b) => a.Title.localeCompare(b.Title));
     } else if (sortType === "z-a") {
+      console.log("z-a");
       moviesCopy.sort((a, b) => b.Title.localeCompare(a.Title));
     } else if (sortType === "newest") {
+      console.log("newest first");
       moviesCopy.sort((a, b) => Number(b.Year) - Number(a.Year));
     } else if (sortType === "oldest") {
+      console.log("oldest first");
       moviesCopy.sort((a, b) => Number(a.Year) - Number(b.Year));
     }
-    renderMovies(moviesCopy, query);
+    setMovies([...moviesCopy]);
   }
 
   return (
     <>
-      <div class="controls">
-        <p id="resultsInfo" class="resultsInfo"></p>
+      <div className="controls">
+        <p id="resultsInfo" className="resultsInfo"></p>
         <div>
-          <label for="sortSelect">Sort:</label>
-          <select id="sortSelect" onchange="sortMovies(event)">
+          <label htmlFor="sortSelect">Sort:</label>
+          <select id="sortSelect" onChange={sortMovies}>
             <option value="default">Default</option>
             <option value="a-z">A - Z</option>
             <option value="z-a">Z - A</option>
@@ -44,7 +45,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div class="movies-grid" id="moviesGrid">
+      <div className="movies-grid" id="moviesGrid">
         {movies.map((movie) => (
           <MovieCard key={movie.imdbID} movie={movie} />
         ))}

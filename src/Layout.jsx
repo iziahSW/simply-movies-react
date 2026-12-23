@@ -4,21 +4,19 @@ import { Outlet } from "react-router";
 import axios from "axios";
 export default function Layout() {
   const [movies, setMovies] = useState([]);
-  async function fetchMovies() {
+  async function fetchMovies(query) {
     const { data } = await axios.get(
-      "https://www.omdbapi.com/?s=Joseph&apikey=ad46143b",
+      `https://www.omdbapi.com/?s=${query}&apikey=ad46143b`,
     );
     setMovies(data.Search);
   }
-  useEffect(() => {
-    fetchMovies();
-  }, []);
+  useEffect(() => {}, []);
 
   return (
     <>
-      <Nav setMovies={setMovies} />
+      <Nav fetchMovies={fetchMovies} />
       <main>
-        <Outlet context={{ movies }} />
+        <Outlet context={{ movies, setMovies }} />
       </main>
       <footer>
         <p>Created by Simplified.org. Powered by OMDBapi.</p>

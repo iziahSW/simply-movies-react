@@ -5,25 +5,25 @@ export default function MovieCard({ movie }) {
     const poster = movie.Poster !== "N/A" ? movie.Poster : "";
     if (poster) {
       return (
-        <div class="movie-card">
-          <img class="movie-card__img" src={movie.Poster} alt="" />
-          <h2 class="movie-card__title">{movie.Title}</h2>
-          <p class="movie-card__year">{movie.Year}</p>
+        <div className="movie-card">
+          <img className="movie-card__img" src={movie.Poster} alt="" />
+          <h2 className="movie-card__title">{movie.Title}</h2>
+          <p className="movie-card__year">{movie.Year}</p>
         </div>
       );
     }
     return (
-      <div class="movie-card">
+      <div className="movie-card">
         {() => noPosterHTML()}
-        <h2 class="movie-card__title">{movie.Title}</h2>
-        <p class="movie-card__year">{movie.Year}</p>
+        <h2 className="movie-card__title">{movie.Title}</h2>
+        <p className="movie-card__year">{movie.Year}</p>
       </div>
     );
   }
 
   function noPosterHTML() {
     return (
-      <div class="movie-card__poster-placeholder">
+      <div className="movie-card__poster-placeholder">
         Movie Poster
         <br />
         Not Available
