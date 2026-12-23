@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import axios from "axios";
 
 export default function MovieDetails() {
@@ -25,10 +25,12 @@ export default function MovieDetails() {
   return (
     <div className="movie-details__container">
       <div className="movie-details__back">
-        <a className="movie-details__back-link">← Back</a>
+        <Link to="/">
+          <a className="movie-details__back-link">← Back</a>
+        </Link>
       </div>
       <div className="movie-details__content">
-        {loading ? (
+        {!loading ? (
           <>
             <div className="movie-details__poster--wrapper">
               <img
@@ -78,8 +80,24 @@ export default function MovieDetails() {
           </>
         ) : (
           <>
-            <div className="movie-details__poster--skeleton"></div>
-            <div className="movie-details__info--skeleton"></div>
+            <div className="movie-details__poster--wrapper">
+              <div className="movie-details__poster--skeleton"></div>
+              <div className="movie-details__info--skeleton">
+                <div className="movie-details__title--skeleton"></div>
+                <div className="movie-details__info-line--skeleton"></div>
+                <div className="movie-details__info-line--skeleton"></div>
+                <div className="movie-details__info-line--skeleton"></div>
+              </div>
+            </div>
+            <div className="movie-details__text--wrapper">
+              {new Array(6).fill(0).map((_, index) => (
+                <div className="movie-details__detail--skeleton" key={index}>
+                  <div className="movie-details__detail-title--skeleton"></div>
+                  <div className="movie-details__detail-text--skeleton"></div>
+                  <div className="movie-details__detail-text--skeleton"></div>
+                </div>
+              ))}
+            </div>
           </>
         )}
       </div>
