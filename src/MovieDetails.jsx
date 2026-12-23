@@ -6,6 +6,7 @@ export default function MovieDetails() {
   const { movieId } = useParams();
   const [loading, setLoading] = useState(true);
   const [movie, setMovie] = useState(undefined);
+  const [isBadImg, setIsBadImg] = useState(false);
 
   async function fetchMovieDetails() {
     setLoading(true);
@@ -33,11 +34,19 @@ export default function MovieDetails() {
         {!loading ? (
           <>
             <div className="movie-details__poster--wrapper">
-              <img
-                src={movie.Poster}
-                alt=""
-                className="movie-details__poster"
-              />
+              {!isBadImg && movie.Poster !== "N/A" ? (
+                <img
+                  src={movie.Poster}
+                  alt=""
+                  className="movie-details__poster"
+                  onError={() => setIsBadImg(true)}
+                />
+              ) : (
+                <div className="movie-details__poster-placeholder">
+                  {" "}
+                  Image Unvailable
+                </div>
+              )}
               <div className="movie-details__info">
                 <h1 className="movie-details__title">{movie.Title}</h1>
                 <p className="movie-details__year">
