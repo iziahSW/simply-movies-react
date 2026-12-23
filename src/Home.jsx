@@ -3,17 +3,15 @@ import { useOutletContext } from "react-router";
 import MovieCard from "./MovieCard.jsx";
 
 export default function Home() {
-  const { movies, setMovies } = useOutletContext();
-  const defaultSortedMovies = useRef([...movies]);
+  const { movies, setMovies, defaultSortedMovies } = useOutletContext();
   useEffect(() => {}, [movies]);
 
   function sortMovies(event) {
     event.preventDefault();
     const sortType = event.target.value;
-    let moviesCopy = [...movies];
+    let moviesCopy = [...defaultSortedMovies.current];
     if (sortType === "default") {
       console.log("default", defaultSortedMovies);
-      moviesCopy = [...defaultSortedMovies.current];
     } else if (sortType === "a-z") {
       console.log("a-z");
       moviesCopy.sort((a, b) => a.Title.localeCompare(b.Title));
@@ -22,10 +20,10 @@ export default function Home() {
       moviesCopy.sort((a, b) => b.Title.localeCompare(a.Title));
     } else if (sortType === "newest") {
       console.log("newest first");
-      moviesCopy.sort((a, b) => Number(b.Year) - Number(a.Year));
+      moviesCopy.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
     } else if (sortType === "oldest") {
       console.log("oldest first");
-      moviesCopy.sort((a, b) => Number(a.Year) - Number(b.Year));
+      moviesCopy.sort((a, b) => parseInt(a.Year) - parseInt(b.Year));
     }
     setMovies([...moviesCopy]);
   }
