@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useOutletContext } from "react-router";
+import { useOutletContext, Link } from "react-router";
 import MovieCard from "./MovieCard.jsx";
 
 export default function Home() {
@@ -33,6 +33,7 @@ export default function Home() {
       console.log("oldest first");
       moviesCopy.sort((a, b) => parseInt(a.Year) - parseInt(b.Year));
     }
+    console.log(moviesCopy, "movies copy");
     setMovies([...moviesCopy]);
   }
 
@@ -55,7 +56,9 @@ export default function Home() {
       <div className="movies-grid" id="moviesGrid">
         {!loading
           ? movies.map((movie) => (
-              <MovieCard key={movie.imdbID} movie={movie} />
+              <Link to={`/${movie.imdbID}`}>
+                <MovieCard key={movie.imdbID} movie={movie} />
+              </Link>
             ))
           : new Array(5).fill(0).map((skeleton, index) => (
               <div className="movie-card--skeleton" key={index}>
