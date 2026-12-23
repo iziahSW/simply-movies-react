@@ -1,16 +1,21 @@
 import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
 
 export default function Nav({ fetchMovies }) {
   const [query, setQuery] = useState("Joseph");
 
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   useEffect(() => {
     fetchMovies(query);
   }, [query]);
 
   function handleSearch(event) {
     event.preventDefault();
+    console.log("current path:", pathname);
     const searchQuery = event.target.searchQuery.value;
     setQuery(searchQuery);
+    if (pathname !== "/") navigate("/");
   }
 
   return (
