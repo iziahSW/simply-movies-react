@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useOutletContext } from "react-router";
 import MovieCard from "./MovieCard.jsx";
 
 export default function Home() {
   const { movies, setMovies } = useOutletContext();
+  const defaultSortedMovies = useRef([...movies]);
   useEffect(() => {}, [movies]);
 
   function sortMovies(event) {
@@ -12,7 +13,7 @@ export default function Home() {
     let moviesCopy = [...movies];
     if (sortType === "default") {
       console.log("default", defaultSortedMovies);
-      moviesCopy = defaultSortedMovies;
+      moviesCopy = [...defaultSortedMovies.current];
     } else if (sortType === "a-z") {
       console.log("a-z");
       moviesCopy.sort((a, b) => a.Title.localeCompare(b.Title));
