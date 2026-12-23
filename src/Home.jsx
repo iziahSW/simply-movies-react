@@ -9,8 +9,9 @@ export default function Home() {
     defaultSortedMovies,
     sortCriteria,
     setSortCriteria,
+    loading,
   } = useOutletContext();
-  useEffect(() => {}, [movies, sortCriteria]);
+  useEffect(() => {}, [movies, sortCriteria, loading]);
 
   function sortMovies(event) {
     event.preventDefault();
@@ -52,9 +53,15 @@ export default function Home() {
       </div>
 
       <div className="movies-grid" id="moviesGrid">
-        {movies.map((movie) => (
-          <MovieCard key={movie.imdbID} movie={movie} />
-        ))}
+        {!loading
+          ? movies.map((movie) => (
+              <MovieCard key={movie.imdbID} movie={movie} />
+            ))
+          : new Array(8)
+              .fill(0)
+              .map((skeleton, index) => (
+                <div key={index}>Skeleton {skeleton} </div>
+              ))}
       </div>
     </>
   );

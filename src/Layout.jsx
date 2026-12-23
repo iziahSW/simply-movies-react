@@ -7,12 +7,16 @@ export default function Layout() {
 
   const [movies, setMovies] = useState([]);
   const [sortCriteria, setSortCriteria] = useState("default");
+  const [loading, setLoading] = useState(true);
 
   async function fetchMovies(query) {
+    setLoading(true);
     const { data } = await axios.get(
       `https://www.omdbapi.com/?s=${query}&apikey=ad46143b`,
     );
     defaultSortedMovies.current = [...data.Search];
+    setLoading(false);
+
     setMovies(data.Search);
     setSortCriteria("default");
   }
@@ -29,6 +33,7 @@ export default function Layout() {
             setMovies,
             sortCriteria,
             setSortCriteria,
+            loading,
           }}
         />
       </main>
