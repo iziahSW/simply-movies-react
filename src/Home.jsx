@@ -3,12 +3,19 @@ import { useOutletContext } from "react-router";
 import MovieCard from "./MovieCard.jsx";
 
 export default function Home() {
-  const { movies, setMovies, defaultSortedMovies } = useOutletContext();
-  useEffect(() => {}, [movies]);
+  const {
+    movies,
+    setMovies,
+    defaultSortedMovies,
+    sortCriteria,
+    setSortCriteria,
+  } = useOutletContext();
+  useEffect(() => {}, [movies, sortCriteria]);
 
   function sortMovies(event) {
     event.preventDefault();
     const sortType = event.target.value;
+    setSortCriteria(sortType);
     let moviesCopy = [...defaultSortedMovies.current];
     if (sortType === "default") {
       console.log("default", defaultSortedMovies);
@@ -34,7 +41,7 @@ export default function Home() {
         <p id="resultsInfo" className="resultsInfo"></p>
         <div>
           <label htmlFor="sortSelect">Sort:</label>
-          <select id="sortSelect" onChange={sortMovies}>
+          <select id="sortSelect" value={sortCriteria} onChange={sortMovies}>
             <option value="default">Default</option>
             <option value="a-z">A - Z</option>
             <option value="z-a">Z - A</option>
